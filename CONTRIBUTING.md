@@ -82,7 +82,7 @@ for root, _, files in os.walk(input_dir):
             os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
             img = Image.open(in_path).convert("RGBA")
-            pixels = img.getdata()
+            pixels = img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata()
 
             # Apply darkening
             new_pixels = [darken_color(p) for p in pixels]
@@ -95,3 +95,4 @@ for root, _, files in os.walk(input_dir):
             img.save(out_path)
 
 print("✅ Dark mode textures generated in:", output_dir)
+
